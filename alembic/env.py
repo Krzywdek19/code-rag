@@ -7,6 +7,8 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from code_rag.config.settings import get_settings
 from code_rag.infrastructure.database.base import Base
+from code_rag.infrastructure.database import models
+
 
 from code_rag.infrastructure.database.event_loop import (
     create_compatible_event_loop,
@@ -15,6 +17,8 @@ from code_rag.infrastructure.database.event_loop import (
 
 config = context.config
 settings = get_settings()
+
+_ = models
 
 config.set_main_option(
     "sqlalchemy.url",
